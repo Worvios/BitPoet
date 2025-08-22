@@ -41,14 +41,42 @@ export default function NavBar() {
   }, [moreOpen]);
 
   const links = [
+    { href: `${base}`, label: t("home") },
     { href: `${base}/services`, label: t("services") },
     { href: `${base}/portfolio`, label: t("portfolio") },
     { href: `${base}/about`, label: t("about") },
     // Contact is the primary CTA
   ];
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 2);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock background scroll when mobile menu is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const body = document.body;
+    const prev = body.style.overflow;
+    if (mobileOpen) {
+      body.style.overflow = "hidden";
+    } else {
+      body.style.overflow = prev || "";
+    }
+    return () => {
+      body.style.overflow = prev || "";
+    };
+  }, [mobileOpen]);
+
   return (
-    <header className="sticky top-0 z-50 bg-base-100/80 backdrop-blur supports-[backdrop-filter]:bg-base-100/65 border-b border-base-200/60 shadow-sm">
+    <header
+      className={`sticky top-0 z-50 bg-base-100/80 backdrop-blur supports-[backdrop-filter]:bg-base-100/65 border-b border-base-200/60 ${
+        scrolled ? "shadow-sm" : "shadow-none"
+      }`}
+    >
       <nav className="container-responsive flex h-16 items-center justify-between">
         {/* Left: Brand */}
         <Link href={base} className="flex items-center gap-2">
@@ -97,7 +125,7 @@ export default function NavBar() {
               ref={moreBtnRef}
               onClick={() => setMoreOpen((v) => !v)}
               className="btn btn-ghost h-10 px-2"
-              aria-haspopup="menu"
+              aria-haspopup="true"
               aria-expanded={moreOpen}
               aria-controls="nav-more-menu"
               aria-label="Open more options"
@@ -119,7 +147,6 @@ export default function NavBar() {
               <div
                 ref={moreMenuRef}
                 id="nav-more-menu"
-                role="menu"
                 className="absolute right-0 mt-2 w-56 rounded-box border border-base-200 bg-base-100 shadow-lg p-2 z-50"
               >
                 <div className="px-3 py-2 text-xs text-base-content/60">
@@ -173,23 +200,53 @@ export default function NavBar() {
         </div>
       </nav>
 
-      {/* Mobile menu panel */}
+      {/* Mobile menu: full-screen slide-in */}
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden border-t border-base-200 bg-base-100/95 backdrop-blur supports-[backdrop-filter]:bg-base-100/80"
+          className="fixed inset-0 z-[60] md:hidden mobile-menu-panel"
+          aria-modal="true"
+          role="dialog"
         >
-          <div className="container-responsive py-3 space-y-2">
-            <div className="grid gap-1">
-              {[...links, { href: `${base}/contact`, label: t("contact") }].map(
-                (link) => {
+          <div className="absolute inset-0 animate-slideIn mobile-menu-panel">
+            <div className="container-responsive py-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <Link
+                  href={base}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2"
+                >
+                  <Image
+                    src="/bitpoet-logo.png"
+                    alt="Bitpoet"
+                    width={28}
+                    height={28}
+                    className="rounded-sm"
+                  />
+                  <span className="font-semibold tracking-tight text-lg">
+                    Bitpoet
+                  </span>
+                </Link>
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                >
+                  ✕
+                </button>
+              </div>
+              <nav className="grid gap-2">
+                {[
+                  ...links,
+                  { href: `${base}/contact`, label: t("contact") },
+                ].map((link) => {
                   const active = pathname === link.href;
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`px-3 py-2 rounded-lg text-sm ${
+                      className={`text-2xl px-2 py-3 rounded-lg ${
                         active ? "bg-base-200" : "hover:bg-base-200"
                       }`}
                       onClick={() => setMobileOpen(false)}
@@ -197,38 +254,40 @@ export default function NavBar() {
                       {link.label}
                     </Link>
                   );
-                }
-              )}
+                })}
+              </nav>
+              <div className="h-px bg-base-200" />
+              <div className="grid gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-base-content/70">Region</span>
+                  <span className="chip">Morocco • Europe</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-base-content/70">Theme</span>
+                  <ThemeToggle />
+                </div>
+                <LocaleSwitcher />
+              </div>
+              <button
+                className="btn btn-outline w-full"
+                onClick={() => {
+                  setMobileOpen(false);
+                  document.dispatchEvent(
+                    new KeyboardEvent("keydown", { key: "k", ctrlKey: true })
+                  );
+                }}
+                aria-label="Open command palette"
+              >
+                Command palette ⌘K
+              </button>
+              <Link
+                href={`${base}/contact`}
+                className="btn btn-primary w-full"
+                onClick={() => setMobileOpen(false)}
+              >
+                Start a project
+              </Link>
             </div>
-            <div className="h-px bg-base-200" />
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-base-content/70">Region</span>
-              <span className="chip">Morocco • Europe</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-base-content/70">Theme</span>
-              <ThemeToggle />
-            </div>
-            <LocaleSwitcher />
-            <button
-              className="btn btn-outline w-full"
-              onClick={() => {
-                setMobileOpen(false);
-                document.dispatchEvent(
-                  new KeyboardEvent("keydown", { key: "k", ctrlKey: true })
-                );
-              }}
-              aria-label="Open command palette"
-            >
-              Command palette ⌘K
-            </button>
-            <Link
-              href={`${base}/contact`}
-              className="btn btn-primary w-full"
-              onClick={() => setMobileOpen(false)}
-            >
-              Start a project
-            </Link>
           </div>
         </div>
       )}

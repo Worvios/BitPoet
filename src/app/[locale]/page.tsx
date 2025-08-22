@@ -19,21 +19,23 @@ export default function HomePage() {
   const s = useTranslations("services");
   const locale = useLocale();
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 hero-bg">
       <section className="text-center space-y-7">
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight">
           Launch faster. Sell smarter. Look world‑class.
         </h1>
         <p className="text-lg sm:text-xl muted max-w-2xl mx-auto">
-          Websites and tools that win customers—fast to launch, simple to use,
-          built to scale.
+          Websites and tools that convert. Designed for clarity, built to scale,
+          delivered fast.
         </p>
-        <div className="flex items-center justify-center gap-3">
-          <a className="btn btn-primary btn-lg" href="#contact">
-            Book a 20‑min call
+        <div className="flex items-center justify-center">
+          <a className="btn btn-gradient btn-lg" href={`/${locale}/contact`}>
+            Start a project
           </a>
-          <Link className="btn btn-outline" href={`/${locale}/portfolio`}>
-            See work
+        </div>
+        <div>
+          <Link className="link link-hover" href={`/${locale}/portfolio`}>
+            See our work →
           </Link>
         </div>
         <div className="muted text-sm flex items-center justify-center gap-4">

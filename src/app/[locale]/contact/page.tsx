@@ -51,6 +51,24 @@ export default function ContactPage() {
         </p>
       </div>
 
+      {/* Actions above form */}
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a className="btn btn-outline" href="#book">
+          Book a Call
+        </a>
+        <a className="btn btn-outline" href="mailto:info@bitpoet.com">
+          Send Email
+        </a>
+        <a
+          className="btn btn-outline"
+          href="https://wa.me/0000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
+
       {/* Two-column */}
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         {/* Left: human touch */}
@@ -195,8 +213,8 @@ export default function ContactPage() {
                 required
               />
             </div>
-            <button className="btn btn-primary btn-lg" type="submit">
-              Send request
+            <button className="btn btn-gradient btn-lg w-full" type="submit">
+              Send Message →
             </button>
             {status && <p className="text-sm text-base-content/70">{status}</p>}
             <p id="contact-note" className="text-xs text-base-content/60">

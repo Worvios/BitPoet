@@ -18,9 +18,7 @@ export default function Footer() {
             />
             <span className="font-semibold">Bitpoet</span>
           </div>
-          <p className="muted text-sm">
-            Software with purpose. Design with precision.
-          </p>
+          <p className="muted text-sm">Software & Soul.</p>
         </div>
 
         {/* Center: Navigation */}
@@ -78,6 +76,14 @@ export default function Footer() {
             </a>
             <a
               className="link link-hover"
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Twitter
+            </a>
+            <a
+              className="link link-hover"
               href="https://medium.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -90,7 +96,9 @@ export default function Footer() {
       <div className="border-t border-base-200">
         <div className="container-responsive py-4 text-xs muted flex flex-col md:flex-row items-center justify-between gap-2">
           <div>© {year} Bitpoet. All rights reserved.</div>
-          <div>Built with precision by Bitpoet.</div>
+          <div>
+            © {year} Bitpoet. Built with precision & soul in Europe + Morocco.
+          </div>
         </div>
       </div>
     </footer>
