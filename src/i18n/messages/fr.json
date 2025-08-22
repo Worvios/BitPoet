@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Logiciels intelligents, conçus pour votre entreprise",
+    "subtitle": "Sites web, outils SaaS et logiciels métiers conçus pour vous faire grandir.",
+    "ctaWhatsApp": "Nous contacter sur WhatsApp",
+    "ctaEmail": "Nous écrire"
+  },
+  "services": {
+    "title": "Services",
+    "website": {
+      "title": "Modèles et sites sur mesure",
+      "desc": "Modernes, responsives, adaptés aux entreprises."
+    },
+    "pos": {
+      "title": "Systèmes de caisse (POS)",
+      "desc": "Simplicité et évolutivité pour cafés, restaurants et retail."
+    },
+    "stock": {
+      "title": "Outils de gestion de stock",
+      "desc": "Suivez et organisez vos stocks facilement."
+    },
+    "invoice": {
+      "title": "Générateur de factures",
+      "desc": "Facturation professionnelle, simple et multilingue."
+    },
+    "cta": "Contact pour les tarifs"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "tagWebsites": "Sites",
+    "tagSaaS": "SaaS",
+    "tagPOS": "POS",
+    "tagBusinessTools": "Outils pro",
+    "placeholder": "Études de cas à venir."
+  },
+  "about": {
+    "title": "À propos de Bitpoet",
+    "body": "Bitpoet est une société créative développant des solutions numériques modernes pour les entreprises.",
+    "founder": "Fondé par Rabi – ingénieur logiciel, technologue créatif et écrivain, avec la vision de bâtir des outils utiles dans le monde entier."
+  },
+  "contact": {
+    "title": "Contact",
+    "whatsapp": "Discuter sur WhatsApp",
+    "email": "Nous écrire",
+    "book": "Réserver un appel",
+    "emailPlaceholder": "Votre e-mail",
+    "messagePlaceholder": "Votre message",
+    "send": "Envoyer"
+  },
+  "seo": {
+    "title": "Bitpoet – Logiciels modernes pour entreprises",
+    "description": "Bitpoet crée des sites, des outils SaaS et des logiciels métiers pour aider les entreprises à croître."
+  }
+}

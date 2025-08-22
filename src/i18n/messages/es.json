@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "portfolio": "Portafolio",
+    "about": "Acerca de",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Software inteligente para tu negocio",
+    "subtitle": "Sitios web, herramientas SaaS y software empresarial para ayudarte a crecer.",
+    "ctaWhatsApp": "Contactar por WhatsApp",
+    "ctaEmail": "Enviarnos un email"
+  },
+  "services": {
+    "title": "Servicios",
+    "website": {
+      "title": "Plantillas y sitios a medida",
+      "desc": "Modernos, responsivos y adaptados a empresas."
+    },
+    "pos": {
+      "title": "Sistemas POS",
+      "desc": "Fáciles y escalables para cafés, restaurantes y retail."
+    },
+    "stock": {
+      "title": "Gestión de inventario",
+      "desc": "Controla y organiza tu inventario sin esfuerzo."
+    },
+    "invoice": {
+      "title": "Generador de facturas",
+      "desc": "Facturación profesional, simple y multilingüe."
+    },
+    "cta": "Contactar para precios"
+  },
+  "portfolio": {
+    "title": "Portafolio",
+    "tagWebsites": "Websites",
+    "tagSaaS": "SaaS",
+    "tagPOS": "POS",
+    "tagBusinessTools": "Business Tools",
+    "placeholder": "Pronto añadiremos casos de estudio."
+  },
+  "about": {
+    "title": "Sobre Bitpoet",
+    "body": "Bitpoet ofrece soluciones digitales modernas para empresas.",
+    "founder": "Fundado por Rabi – ingeniero de software, tecnólogo creativo y escritor."
+  },
+  "contact": {
+    "title": "Contacto",
+    "whatsapp": "Chatear por WhatsApp",
+    "email": "Enviarnos un email",
+    "book": "Reservar llamada",
+    "emailPlaceholder": "Tu correo",
+    "messagePlaceholder": "Tu mensaje",
+    "send": "Enviar"
+  },
+  "seo": {
+    "title": "Bitpoet – Software moderno para negocios en crecimiento",
+    "description": "Bitpoet crea sitios web, herramientas SaaS y software empresarial."
+  }
+}

@@ -1,36 +1,50 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Bitpoet — Next.js App (Abyss/Nord, i18n)
 
-First, run the development server:
+Multilingual, responsive site for Bitpoet built with Next.js (App Router, TypeScript), Tailwind, next-intl, and next-themes. Theming uses two palettes: Abyss (dark) and Nord (light). Locales: en, fr, de, es, ar. Core pages: Home, Services, Portfolio, About, Contact.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Custom Abyss/Nord themes with CSS variables and SSR-safe preload (no flicker)
+- i18n with next-intl (locales: en/fr/de/es/ar) + locale switcher menu
+- SEO: Metadata per page, robots.txt, sitemap.xml, global OG/Twitter image, Services JSON-LD
+- Futuristic UI: glass surfaces, gradient text, chips, animated card glow/borders
+- Command palette (Ctrl/Cmd+K) for quick navigation and service search
+- Accessible nav with aria-current, keyboardable menus, focus-visible outlines
+- Pricing anchors in MAD/€; mobile sticky CTA; contact form with validation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Develop
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies (npm is assumed for this workspace).
+2. Start the dev server and open http://localhost:3000.
 
-## Learn More
+Notes
 
-To learn more about Next.js, take a look at the following resources:
+- Theme toggle maps light→Nord and dark→Abyss.
+- Use the locale prefix in routes, e.g. /en/services, /fr/about, etc.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build and production
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Build: runs type check and static generation. Output is in .next
+- Start: serve the production build.
 
-## Deploy on Vercel
+## Troubleshooting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Multiple lockfiles warning during build: the tool selected a parent-level lockfile at `E:\Developments\package-lock.json`. Prefer the project lockfile at `E:\Developments\Bitpoet\package-lock.json`. If possible, remove/rename the parent lockfile to avoid ambiguity.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## UX/Content Improvement Checklist
+
+- [x] Theme foundation: abyss/nord via CSS variables and SSR preload
+- [x] Hero: outcome-focused copy, single primary CTA, trust cues
+- [x] Nav: aria-current, prominent "Start a project" button
+- [x] Mobile: sticky bottom CTA
+- [x] Services: icons, "who it’s for" + "what you get", per-block CTA (ServiceCard + hover effects)
+- [x] Portfolio: mini case studies with outcomes and CTA
+- [x] Testimonials: initial quotes block (placeholder content)
+- [x] About: 3-step process, stack/skills chips, founder card, availability
+- [x] Contact: richer fields, validation, scheduler placeholder (success toast pending)
+- [x] Accessibility: focus rings, keyboardable menu/escape (RTL polish pending)
+- [x] SEO: unique titles/descriptions, unified OG image, Service schema
+- [x] Pricing: anchors in MAD/€
+- [ ] Analytics: privacy-friendly tracking of key CTAs

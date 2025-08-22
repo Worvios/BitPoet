@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Smart Software, Built for Your Business",
+    "subtitle": "Websites, SaaS tools, and business software designed to help you grow.",
+    "ctaWhatsApp": "Contact us on WhatsApp",
+    "ctaEmail": "Email us"
+  },
+  "services": {
+    "title": "Services",
+    "website": {
+      "title": "Website Templates & Custom Websites",
+      "desc": "Modern, responsive, tailored for businesses."
+    },
+    "pos": {
+      "title": "POS Systems",
+      "desc": "Easy to use, scalable for cafés, restaurants, and retail."
+    },
+    "stock": {
+      "title": "Stock Management Tools",
+      "desc": "Track and organize inventory seamlessly."
+    },
+    "invoice": {
+      "title": "Invoice Generator",
+      "desc": "Professional, simple, multilingual invoicing."
+    },
+    "cta": "Contact for Pricing"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "tagWebsites": "Websites",
+    "tagSaaS": "SaaS",
+    "tagPOS": "POS",
+    "tagBusinessTools": "Business Tools",
+    "placeholder": "Case studies coming soon."
+  },
+  "about": {
+    "title": "About Bitpoet",
+    "body": "Bitpoet is a creative software company delivering modern digital solutions for businesses. From websites to SaaS tools, we help clients bring their ideas to life with technology that works.",
+    "founder": "Founded by Rabi – software engineer, creative technologist, and writer with a vision to build meaningful tools for businesses worldwide."
+  },
+  "contact": {
+    "title": "Contact",
+    "whatsapp": "Chat on WhatsApp",
+    "email": "Email us",
+    "book": "Book a Call",
+    "emailPlaceholder": "Your email",
+    "messagePlaceholder": "Your message",
+    "send": "Send"
+  },
+  "seo": {
+    "title": "Bitpoet – Modern software for growing businesses",
+    "description": "Bitpoet builds websites, SaaS tools, and business software to help companies grow."
+  }
+}
